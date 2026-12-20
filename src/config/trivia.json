@@ -1,0 +1,22 @@
+[
+  {
+    "question": "Hành tinh nào gần Mặt Trời nhất?",
+    "options": ["Sao Kim", "Sao Thủy", "Trái Đất", "Sao Hỏa"],
+    "answer": 1
+  },
+  {
+    "question": "Nước nào có diện tích lớn nhất thế giới?",
+    "options": ["Mỹ", "Trung Quốc", "Nga", "Canada"],
+    "answer": 2
+  },
+  {
+    "question": "Đại dương lớn nhất trên Trái Đất là gì?",
+    "options": ["Bắc Băng Dương", "Đại Tây Dương", "Thái Bình Dương", "Ấn Độ Dương"],
+    "answer": 2
+  },
+  {
+    "question": "Ai là người phát minh ra bóng đèn điện?",
+    "options": ["Albert Einstein", "Nikola Tesla", "Thomas Edison", "Isaac Newton"],
+    "answer": 2
+  }
+]

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khánh Linh Bot — Stela Network</title>
+<meta name="description" content="Khanh Linh Bot — Moderation, Economy, Ticket, Music và nhiều hơn nữa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ── Reset ─────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* ── Variables ─────────────────────────────────────── */
+:root{
+  --bg:#08080f;--surface:#0f0f1a;
+  --accent:#7B2FBE;--discord:#5865F2;
+  --text:#e2e8f0;--muted:#64748b;
+  --transition:.2s ease;
+}
+
+/* ── Base ──────────────────────────────────────────── */
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;line-height:1.6;
+}
+
+/* ── BG gradient ───────────────────────────────────── */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 100% 60% at 50% 0%,rgba(123,47,190,.22) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%,rgba(88,101,242,.15) 0%,transparent 50%);
+  pointer-events:none;
+}
+
+/* ── Navbar ────────────────────────────────────────── */
+.lp-nav{
+  position:fixed;top:0;width:100%;z-index:100;
+  background:rgba(8,8,15,.85);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.07);
+  display:flex;align-items:center;padding:0 48px;height:64px;
+}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+  font-size:17px;font-weight:800;
+  background:linear-gradient(135deg,#c084fc,#818cf8);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.nav-logo img{width:34px;height:34px;border-radius:50%;border:2px solid var(--accent)}
+.nav-cta{
+  margin-left:auto;
+  background:linear-gradient(135deg,var(--accent),#a855f7);
+  color:#fff;padding:10px 24px;border-radius:99px;
+  text-decoration:none;font-size:14px;font-weight:600;
+  transition:all var(--transition);
+  box-shadow:0 4px 16px rgba(123,47,190,.4);
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(123,47,190,.6)}
+
+/* ── Hero ──────────────────────────────────────────── */
+.hero{
+  position:relative;z-index:1;
+  text-align:center;padding:148px 24px 90px;
+  max-width:880px;margin:0 auto;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(123,47,190,.15);border:1px solid rgba(123,47,190,.3);
+  color:#c084fc;padding:6px 18px;border-radius:99px;
+  font-size:13px;font-weight:600;margin-bottom:28px;
+}
+.hero h1{
+  font-size:clamp(38px,7vw,72px);font-weight:900;
+  line-height:1.1;letter-spacing:-2px;margin-bottom:20px;
+}
+.hero h1 span{
+  background:linear-gradient(135deg,#c084fc,#818cf8);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero p{
+  font-size:18px;color:var(--muted);
+  max-width:580px;margin:0 auto 40px;line-height:1.75;
+}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ── Buttons ───────────────────────────────────────── */
+.btn-hero{
+  padding:14px 32px;border-radius:12px;
+  font-size:15px;font-weight:700;
+  text-decoration:none;transition:all var(--transition);
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-hero.primary{
+  background:linear-gradient(135deg,var(--accent),#a855f7);
+  color:#fff;box-shadow:0 8px 24px rgba(123,47,190,.4);
+}
+.btn-hero.primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(123,47,190,.6)}
+.btn-hero.secondary{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--text);
+}
+.btn-hero.secondary:hover{background:rgba(255,255,255,.1)}
+
+/* ── Stats bar ─────────────────────────────────────── */
+.stats-bar{
+  position:relative;z-index:1;
+  display:flex;justify-content:center;gap:56px;
+  padding:40px 24px;flex-wrap:wrap;
+  border-top:1px solid rgba(255,255,255,.06);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  margin:0 0 80px;
+}
+.stat{text-align:center}
+.stat-n{
+  font-size:36px;font-weight:900;letter-spacing:-1px;
+  background:linear-gradient(135deg,#c084fc,#818cf8);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-l{font-size:13px;color:var(--muted);margin-top:2px}
+
+/* ── Features ──────────────────────────────────────── */
+.features{
+  position:relative;z-index:1;
+  max-width:1200px;margin:0 auto;padding:0 24px 80px;
+}
+.features h2{text-align:center;font-size:36px;font-weight:800;margin-bottom:6px}
+.features-sub{text-align:center;color:var(--muted);margin-bottom:48px;font-size:15px}
+.feat-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:20px;
+}
+.feat-card{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:16px;padding:28px;
+  transition:all var(--transition);
+}
+.feat-card:hover{
+  border-color:rgba(123,47,190,.3);
+  background:rgba(123,47,190,.05);
+  transform:translateY(-4px);
+}
+.feat-icon{
+  width:52px;height:52px;border-radius:12px;
+  background:rgba(123,47,190,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;margin-bottom:16px;
+}
+.feat-title{font-size:17px;font-weight:700;margin-bottom:8px}
+.feat-desc{font-size:14px;color:var(--muted);line-height:1.6}
+
+/* ── CTA ───────────────────────────────────────────── */
+.cta-section{
+  position:relative;z-index:1;
+  text-align:center;padding:80px 24px;
+  background:linear-gradient(135deg,rgba(123,47,190,.1),rgba(88,101,242,.1));
+  border-top:1px solid rgba(255,255,255,.06);
+}
+.cta-section h2{font-size:36px;font-weight:800;margin-bottom:12px}
+.cta-section p{color:var(--muted);margin-bottom:32px;font-size:16px}
+
+/* ── Footer ────────────────────────────────────────── */
+footer{
+  position:relative;z-index:1;
+  text-align:center;padding:32px 24px;
+  border-top:1px solid rgba(255,255,255,.06);
+  color:var(--muted);font-size:13px;
+}
+
+/* ── Responsive ────────────────────────────────────── */
+@media(max-width:768px){
+  .lp-nav{padding:0 16px}
+  .hero{padding:110px 16px 60px}
+  .stats-bar{gap:28px;padding:28px 16px}
+  .feat-grid{grid-template-columns:1fr}
+  .hero h1{font-size:clamp(32px,8vw,52px)}
+}
+@media(max-width:420px){
+  .hero-btns{flex-direction:column;align-items:center}
+  .btn-hero{width:100%;justify-content:center}
+  .lp-nav .nav-cta{padding:8px 16px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<nav class="lp-nav">
+  <div class="nav-logo">
+    <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="logo">
+    Khánh Linh Bot
+  </div>
+  <a href="/auth/discord" class="nav-cta">🚀 Đăng nhập Dashboard</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">✨ All-in-One Discord Bot</div>
+  <h1>Bot Discord <span>Đa Năng</span><br>cho Stela Network</h1>
+  <p>Moderation, Economy, Ticket, Level, Giveaway, Music, QR và hơn 60 lệnh — tất cả trong một bot duy nhất.</p>
+  <div class="hero-btns">
+    <a href="/auth/discord" class="btn-hero primary">🎛️ Mở Dashboard</a>
+    <a href="https://discord.gg/stelanw" class="btn-hero secondary">💬 Tham gia Discord</a>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-n">60+</div><div class="stat-l">Lệnh</div></div>
+  <div class="stat"><div class="stat-n">10+</div><div class="stat-l">Hệ Thống</div></div>
+  <div class="stat"><div class="stat-n">MySQL</div><div class="stat-l">Database</div></div>
+  <div class="stat"><div class="stat-n">24/7</div><div class="stat-l">Uptime</div></div>
+</div>
+
+<section class="features">
+  <h2>Tính Năng Nổi Bật</h2>
+  <p class="features-sub">Tất cả những gì server cần</p>
+  <div class="feat-grid">
+    <div class="feat-card"><div class="feat-icon">🛡️</div><div class="feat-title">Moderation</div><div class="feat-desc">Ban, Mute, Kick, Warn với hệ thống escalation, lockdown, nuke và anti-raid tự động.</div></div>
+    <div class="feat-card"><div class="feat-icon">💰</div><div class="feat-title">Economy</div><div class="feat-desc">Hệ thống tiền tệ với daily streak, work, chuyển tiền, ngân hàng và bảng xếp hạng.</div></div>
+    <div class="feat-card"><div class="feat-icon">🎫</div><div class="feat-title">Ticket System</div><div class="feat-desc">Tạo và quản lý ticket theo danh mục với transcript tự động và phân quyền staff.</div></div>
+    <div class="feat-card"><div class="feat-icon">⭐</div><div class="feat-title">Level &amp; XP</div><div class="feat-desc">Tích lũy XP khi chat, lên cấp, bảng xếp hạng và phần thưởng tự động.</div></div>
+    <div class="feat-card"><div class="feat-icon">🎉</div><div class="feat-title">Giveaway</div><div class="feat-desc">Tổ chức giveaway với button tham gia, tự động chọn người thắng và thông báo.</div></div>
+    <div class="feat-card"><div class="feat-icon">🎮</div><div class="feat-title">Minecraft</div><div class="feat-desc">Xem status server, số player online, tra cứu tier và quản lý whitelist qua RCON.</div></div>
+    <div class="feat-card"><div class="feat-icon">💳</div><div class="feat-title">QR Thanh Toán</div><div class="feat-desc">Tạo QR code ngân hàng, Momo, ZaloPay tức thì với đường dẫn thanh toán.</div></div>
+    <div class="feat-card"><div class="feat-icon">🤖</div><div class="feat-title">Autoresponder</div><div class="feat-desc">Tự động phản hồi khi chat chứa keyword cài sẵn, hỗ trợ regex và wildcard.</div></div>
+    <div class="feat-card"><div class="feat-icon">🎛️</div><div class="feat-title">Web Dashboard</div><div class="feat-desc">Quản lý toàn bộ bot qua giao diện web đẹp — config, modlog, economy, tickets.</div></div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Sẵn Sàng Bắt Đầu?</h2>
+  <p>Đăng nhập ngay để quản lý server của bạn</p>
+  <a href="/auth/discord" class="btn-hero primary">🎛️ Mở Dashboard Ngay</a>
+</section>
+
+<footer>
+  Khánh Linh Bot v1.0 &bull; Stela Network &bull; Developer: <strong>atk_meow</strong> &bull; 2024
+</footer>
+
+</body>
+</html>

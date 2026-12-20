@@ -1,0 +1,20 @@
+[
+  {
+    "id": "fishing_rod",
+    "name": "Cần Câu",
+    "description": "Dùng để câu cá.",
+    "price": 500
+  },
+  {
+    "id": "hunting_rifle",
+    "name": "Súng Săn",
+    "description": "Dùng để đi săn.",
+    "price": 1500
+  },
+  {
+    "id": "lucky_charm",
+    "name": "Bùa May Mắn",
+    "description": "Tăng tỉ lệ thành công khi làm nhiệm vụ rủi ro.",
+    "price": 5000
+  }
+]

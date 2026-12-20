@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  discord-bot:
+    build: .
+    container_name: dieuanh-allinone-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Mount database và config ra ngoài để dữ liệu không bị mất khi Restart / Xóa container
+      - ./database.sqlite:/usr/src/app/database.sqlite
+      - ./config:/usr/src/app/config
+      - ./assets:/usr/src/app/assets
+    ports:
+      # Port cho Dashboard (ngrok/express)
+      - "25801:25801"
+    # Dùng network_mode host nếu cần bind trực tiếp port hoặc bị lỗi mạng Pterodactyl Panel API
+    # network_mode: "host"

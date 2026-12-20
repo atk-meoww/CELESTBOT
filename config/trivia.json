@@ -1,0 +1,27 @@
+[
+  {
+    "question": "Trái Đất quay quanh Mặt Trời mất khoảng bao nhiêu ngày?",
+    "options": ["360 ngày", "365 ngày", "30 ngày", "24 giờ"],
+    "answer": "365 ngày"
+  },
+  {
+    "question": "Ai là người phát minh ra bóng đèn điện sợi đốt?",
+    "options": ["Albert Einstein", "Nikola Tesla", "Thomas Edison", "Isaac Newton"],
+    "answer": "Thomas Edison"
+  },
+  {
+    "question": "Đại dương lớn nhất trên Trái Đất là?",
+    "options": ["Thái Bình Dương", "Đại Tây Dương", "Ấn Độ Dương", "Bắc Băng Dương"],
+    "answer": "Thái Bình Dương"
+  },
+  {
+    "question": "Vị tướng nào lãnh đạo quân đội đánh thắng trận Điện Biên Phủ?",
+    "options": ["Phạm Văn Đồng", "Trần Hưng Đạo", "Võ Nguyên Giáp", "Nguyễn Huệ"],
+    "answer": "Võ Nguyên Giáp"
+  },
+  {
+    "question": "Tác giả của bộ truyện Harry Potter là ai?",
+    "options": ["Stephen King", "J.K. Rowling", "George R.R. Martin", "Tolkien"],
+    "answer": "J.K. Rowling"
+  }
+]

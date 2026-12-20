@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khánh Linh — Quản lý Server</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/socket.io/socket.io.js"></script>
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+      <button onclick="location.href='/dashboard'" class="btn btn-secondary btn-sm">← Về Dashboard</button>
+      <div class="topbar-title" id="topbarTitle" style="flex:1;margin-left:12px">Quản lý Server</div>
+      <div class="topbar-pills">
+        <span class="pill online"><span class="dot"></span><span id="statusTxt">Online</span></span>
+        <span class="pill latency">🏓 <span id="pingTxt">…</span>ms</span>
+      </div>
+    </header>
+
+    <div class="page" id="pageContent">
+      <div class="loader"><div class="spinner"></div></div>
+    </div>
+  </main>
+</div>
+
+<div id="toast-container"></div>
+<script src="/app.js?v=4"></script>
+
+<script src="/guild.js"></script>
+</body>
+</html>

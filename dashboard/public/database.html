@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khánh Linh — Database Manager</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.db-layout { display: grid; grid-template-columns: 280px 1fr; gap: 20px; }
+.db-sidebar { display: flex; flex-direction: column; gap: 6px; }
+.db-table-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; border-radius: 8px; cursor: pointer; transition: 0.2s;
+  background: var(--surface2); border: 1px solid var(--border); color: #9ca3af;
+  font-size: 13px; font-weight: 500;
+}
+.db-table-btn:hover { background: rgba(124,58,237,.15); color: #a78bfa; border-color: rgba(124,58,237,.3); }
+.db-table-btn.active { background: rgba(124,58,237,.2); color: #a78bfa; border-color: #7c3aed; }
+.db-table-btn .count { background: rgba(255,255,255,.06); padding: 2px 8px; border-radius: 12px; font-size: 11px; }
+.db-content { min-height: 400px; }
+
+.db-toolbar {
+  display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; align-items: center;
+}
+.db-toolbar input[type="text"] {
+  flex: 1; min-width: 200px; padding: 8px 14px; background: var(--surface2);
+  border: 1px solid var(--border); border-radius: 8px; color: #fff; font-size: 13px;
+}
+.db-toolbar input:focus { outline: none; border-color: #7c3aed; }
+
+.db-btn { padding: 8px 16px; border-radius: 8px; border: none; cursor: pointer; font-size: 13px; font-weight: 500; transition: .2s; }
+.db-btn-primary { background: #7c3aed; color: #fff; }
+.db-btn-primary:hover { background: #6d28d9; }
+.db-btn-danger { background: #ef4444; color: #fff; }
+.db-btn-danger:hover { background: #dc2626; }
+.db-btn-sm { padding: 4px 10px; font-size: 12px; }
+
+.db-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+.db-data-table {
+  width: 100%; border-collapse: collapse; font-size: 13px;
+}
+.db-data-table th {
+  background: rgba(124,58,237,.15); color: #a78bfa; text-align: left;
+  padding: 10px 12px; font-weight: 600; font-size: 12px; text-transform: uppercase;
+  letter-spacing: .5px; white-space: nowrap; position: sticky; top: 0;
+}
+.db-data-table td {
+  padding: 8px 12px; border-top: 1px solid var(--border); color: #d1d5db;
+  max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.db-data-table tr:hover td { background: rgba(255,255,255,.02); }
+.db-data-table td.cell-actions { white-space: nowrap; }
+.db-data-table td input, .db-data-table td textarea {
+  background: var(--surface2); border: 1px solid var(--border); color: #fff;
+  padding: 4px 8px; border-radius: 4px; font-size: 12px; width: 100%;
+}
+
+.db-pagination {
+  display: flex; align-items: center; justify-content: space-between; margin-top: 14px;
+  padding: 10px 0; color: #9ca3af; font-size: 13px;
+}
+.db-pagination button {
+  padding: 6px 14px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--surface2); color: #d1d5db; cursor: pointer; transition: .2s;
+}
+.db-pagination button:hover:not(:disabled) { background: rgba(124,58,237,.2); color: #a78bfa; }
+.db-pagination button:disabled { opacity: .3; cursor: default; }
+
+/* Edit modal */
+.db-modal-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,.6); backdrop-filter: blur(4px); z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+}
+.db-modal {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 24px; width: 90%; max-width: 600px; max-height: 80vh; overflow-y: auto;
+}
+.db-modal h3 { margin: 0 0 16px; color: #fff; font-size: 16px; }
+.db-modal-field { margin-bottom: 12px; }
+.db-modal-field label { display: block; font-size: 12px; color: #9ca3af; margin-bottom: 4px; font-weight: 600; text-transform: uppercase; }
+.db-modal-field input, .db-modal-field textarea {
+  width: 100%; padding: 8px 12px; background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 8px; color: #fff; font-size: 13px; font-family: 'JetBrains Mono', monospace;
+}
+.db-modal-field textarea { min-height: 60px; resize: vertical; }
+.db-modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+
+@media (max-width:900px) {
+  .db-layout { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">🗄️ Database Manager</div>
+      <div class="topbar-pills">
+        <span class="pill online"><span class="dot"></span>Admin Only</span>
+      </div>
+    </header>
+
+    <div class="page">
+      <!-- Stats -->
+      <div class="stats-grid" id="dbOverview" style="margin-bottom:20px;">
+        <div class="stat-card purple"><div class="stat-icon purple">🗄️</div><div><div class="stat-label">Tables</div><div class="stat-value" id="dbTotalTables">—</div></div></div>
+        <div class="stat-card blue"><div class="stat-icon blue">📊</div><div><div class="stat-label">Tổng Rows</div><div class="stat-value" id="dbTotalRows">—</div></div></div>
+        <div class="stat-card green"><div class="stat-icon green">💾</div><div><div class="stat-label">Database</div><div class="stat-value">SQLite</div></div></div>
+      </div>
+
+      <div class="db-layout">
+        <!-- Table list -->
+        <div class="card" style="padding:14px;">
+          <div style="font-size:14px; font-weight:600; color:#fff; margin-bottom:12px;">📁 Tables</div>
+          <div id="dbTableList" class="db-sidebar">
+            <div class="loader"><div class="spinner"></div></div>
+          </div>
+        </div>
+
+        <!-- Data view -->
+        <div class="card db-content" style="padding:14px;" id="dbDataPanel">
+          <div class="empty" style="padding:60px 20px;">
+            <div class="empty-icon">🗄️</div>
+            <div class="empty-text">Chọn một table để xem dữ liệu</div>
+            <div class="empty-sub">Click vào tên table bên trái</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js?v=4"></script>
+<script src="/database.js"></script>
+</body>
+</html>

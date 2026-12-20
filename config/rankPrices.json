@@ -1,0 +1,21 @@
+{
+  "ranks": [
+    { "name": "CELEST", "price": "50k" },
+    { "name": "CELEST+", "price": "70k" },
+    { "name": "CELEST++", "price": "120k" },
+    { "name": "SUPERCELEST+", "price": "150k" },
+    { "name": "SUPERCELEST++", "price": "200k" },
+    { "name": "KINGCELEST++", "price": "250k" },
+    { "name": "CUSTOM", "price": "500k" }
+  ],
+  "keys": [
+    { "name": "Amethyst", "price": "20k", "emoji": "🔮" },
+    { "name": "Gold", "price": "10k", "emoji": "🟡" },
+    { "name": "Prime", "price": "10k", "emoji": "🟢" },
+    { "name": "Crimson", "price": "20k", "emoji": "🔴" }
+  ],
+  "perks": [
+    { "name": "Quyền Fly", "price": "100k", "emoji": "✈️" },
+    { "name": "Kit riêng", "price": "300k", "emoji": "📦" }
+  ]
+}

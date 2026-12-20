@@ -1,0 +1,110 @@
+[
+  {
+    "label": "Hack, Dogess, Cheat, Bug",
+    "value": "hack_dogess_cheat_bug",
+    "emoji": "🐛",
+    "categoryId": "1528276868426633320",
+    "parentCategoryName": "Tố cáo cheat",
+    "supportRoles": [
+      "HELPER_ROLE_ID",
+      "PLC_ROLE_ID"
+    ],
+    "description": "Báo cáo hack, Dogess, cheat, bug hoặc các lỗi chưa rõ nguyên nhân."
+  },
+  {
+    "label": "Lỗi Server",
+    "value": "loi_server",
+    "emoji": "🔧",
+    "categoryId": "1528276870666256476",
+    "parentCategoryName": "Hỗ trợ chung",
+    "supportRoles": [
+      "HELPER_ROLE_ID",
+      "PLC_ROLE_ID"
+    ],
+    "description": "Báo cáo các lỗi, sự cố hoặc vấn đề xảy ra trên máy chủ Stela SMP."
+  },
+  {
+    "label": "Hỗ Trợ",
+    "value": "ho_tro",
+    "emoji": "❓",
+    "categoryId": "1528276870666256476",
+    "parentCategoryName": "Hỗ trợ chung",
+    "supportRoles": [
+      "HELPER_ROLE_ID",
+      "PLC_ROLE_ID"
+    ],
+    "description": "Liên hệ đội ngũ hỗ trợ của Stela SMP."
+  },
+  {
+    "label": "Báo Cáo",
+    "value": "bao_cao",
+    "emoji": "‼️",
+    "categoryId": "1528276868426633320",
+    "parentCategoryName": "Tố cáo cheat",
+    "supportRoles": [
+      "HELPER_ROLE_ID",
+      "PLC_ROLE_ID"
+    ],
+    "description": "Báo cáo các hành vi vi phạm trong Stela SMP."
+  },
+  {
+    "label": "Ứng Tuyển",
+    "value": "ung_tuyen",
+    "emoji": "👤",
+    "categoryId": "1528276870666256476",
+    "parentCategoryName": "Hỗ trợ chung",
+    "supportRoles": [
+      "1445797855037227131",
+      "1519549185337069652"
+    ],
+    "description": "Ứng tuyển vào đội ngũ Staff của Stela SMP."
+  },
+  {
+    "label": "Mua Rank",
+    "value": "mua_rank",
+    "emoji": "🛒",
+    "categoryId": "1528276872629325895",
+    "parentCategoryName": "Tickets Khách sộp",
+    "supportRoles": [
+      "1445797855037227131",
+      "1519549185337069652"
+    ],
+    "description": "Mua Rank và các gói dịch vụ của Stela SMP."
+  },
+  {
+    "label": "Nhận Quà Giveaway",
+    "value": "nhan_qua_giveaway",
+    "emoji": "🎁",
+    "categoryId": "1528276874688462908",
+    "parentCategoryName": "Nhận Giveaway",
+    "supportRoles": [
+      "HELPER_ROLE_ID",
+      "PLC_ROLE_ID"
+    ],
+    "description": "Nhận phần thưởng giveaway nếu bạn là người chiến thắng."
+  },
+  {
+    "label": "Khác",
+    "value": "khac",
+    "emoji": "✨",
+    "categoryId": "1528276870666256476",
+    "parentCategoryName": "Hỗ trợ chung",
+    "supportRoles": [
+      "HELPER_ROLE_ID",
+      "PLC_ROLE_ID"
+    ],
+    "description": "Các vấn đề khác liên quan đến Stela SMP."
+  },
+  {
+    "label": "Ứng Tuyển Media",
+    "value": "ung_tuyen_media",
+    "emoji": "🎥",
+    "categoryId": "1528276870666256476",
+    "parentCategoryName": "Hỗ trợ chung",
+    "supportRoles": [
+      "HELPER_ROLE_ID",
+      "PLC_ROLE_ID"
+    ],
+    "description": "Ứng tuyển vào đội ngũ Media của Stela SMP."
+  }
+]

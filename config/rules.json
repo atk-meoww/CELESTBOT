@@ -1,0 +1,196 @@
+{
+  "server_rules": {
+    "title": "📜 STELA NETWORK — SERVER RULES",
+    "notice": "⚠️ Việc sử dụng các mod, hack, bug hoặc hành vi gây ảnh hưởng tiêu cực đến server và người chơi khác đều có thể bị xử phạt tùy theo mức độ vi phạm.",
+    "categories": [
+      {
+        "id": "mods",
+        "title": "🚫 RULE MODS",
+        "description": "Nghiêm cấm sử dụng các mod mang lại lợi thế không công bằng hoặc gây ảnh hưởng đến trải nghiệm của người chơi khác.",
+        "rules": [
+          {
+            "violation": "FreeCam",
+            "punishment": "Ban 3 ngày"
+          },
+          {
+            "violation": "Mouse Tweaks",
+            "punishment": "Ban 3 ngày"
+          },
+          {
+            "violation": "Fast XP và các mod tăng EXP tương tự",
+            "punishment": "Ban 3 ngày"
+          },
+          {
+            "violation": "MiniMap",
+            "punishment": "Ban 3 ngày"
+          },
+          {
+            "violation": "ESP dưới mọi hình thức",
+            "punishment": "Ban 3 ngày"
+          },
+          {
+            "violation": "Auto Totem",
+            "punishment": "Ban 3 ngày"
+          },
+          {
+            "violation": "Auto Gaps / Auto Golden Apple",
+            "punishment": "Ban 3 ngày"
+          },
+          {
+            "violation": "Name Tags",
+            "punishment": "Ban 3 ngày"
+          },
+          {
+            "violation": "Glowing Player hoặc các mod có chức năng tương tự ESP",
+            "punishment": "Ban 3 ngày"
+          },
+          {
+            "violation": "Mọi mod gây ảnh hưởng đến server hoặc tạo lợi thế không công bằng",
+            "punishment": "Ban 3 ngày hoặc nặng hơn tùy mức độ"
+          }
+        ]
+      },
+      {
+        "id": "hack",
+        "title": "💻 RULE HACK",
+        "rules": [
+          {
+            "violation": "Sử dụng mọi loại hack, cheat, client gian lận hoặc phần mềm hỗ trợ trái phép",
+            "punishment": "Ban IP 5 ngày hoặc nặng hơn tùy mức độ"
+          }
+        ]
+      },
+      {
+        "id": "minecraft",
+        "title": "🏰 RULE TRONG SERVER MINECRAFT",
+        "rules": [
+          {
+            "violation": "Bug Spawn hoặc lợi dụng lỗi tại Spawn",
+            "punishment": "Ban 2 ngày"
+          },
+          {
+            "violation": "Dodge dưới mọi hình thức",
+            "punishment": "Ban 3 ngày"
+          },
+          {
+            "violation": "Dupe / Nhân bản vật phẩm",
+            "punishment": "Ban vĩnh viễn tài khoản"
+          },
+          {
+            "violation": "Lợi dụng bug hoặc lỗi của server để trục lợi",
+            "punishment": "Ban 4 ngày"
+          },
+          {
+            "violation": "Pearl Trick dưới mọi hình thức",
+            "punishment": "Ban 3 ngày"
+          },
+          {
+            "violation": "Xúc phạm, chửi bới hoặc thiếu tôn trọng Staff",
+            "punishment": "Tùy theo mức độ vi phạm"
+          },
+          {
+            "violation": "Giao dịch bằng tiền thật giữa người chơi với nhau",
+            "punishment": "Tùy theo mức độ vi phạm"
+          }
+        ]
+      },
+      {
+        "id": "staff",
+        "title": "🛡️ RULE STAFF",
+        "rules": [
+          {
+            "violation": "Helper sử dụng hack hoặc cheat",
+            "punishment": "Ban 5 ngày + Demote"
+          },
+          {
+            "violation": "Helper Abuse / Lạm dụng quyền hạn",
+            "punishment": "Ban 5 ngày + Demote"
+          },
+          {
+            "violation": "Helper bao che cho thành viên trong Team",
+            "punishment": "Ban 5 ngày + Demote"
+          },
+          {
+            "violation": "Helper lạm quyền",
+            "punishment": "Ban 5 ngày + Demote"
+          },
+          {
+            "violation": "Police lạm dụng quyền Ban",
+            "punishment": "Ban 5 ngày + Demote"
+          },
+          {
+            "violation": "Helper hoặc Police lợi dụng bug server",
+            "punishment": "Ban 5 ngày + Demote"
+          }
+        ]
+      },
+      {
+        "id": "discord",
+        "title": "💬 RULE DISCORD",
+        "rules": [
+          {
+            "violation": "Gây war, tranh cãi hoặc làm mất trật tự trong chat",
+            "punishment": "Tempban 3 ngày"
+          },
+          {
+            "violation": "Spam ping Staff",
+            "punishment": "Mute 3–6 giờ"
+          },
+          {
+            "violation": "Tự ý UltraView / xem nội dung hoặc thông tin không có quyền truy cập",
+            "punishment": "Tùy theo mức độ vi phạm"
+          },
+          {
+            "violation": "Gây ồn ào hoặc phá rối trong Voice Chat",
+            "punishment": "Mute tối đa 3 ngày tùy mức độ"
+          }
+        ]
+      },
+      {
+        "id": "ticket",
+        "title": "🎫 RULE TICKET",
+        "rules": [
+          {
+            "violation": "Tạo Ticket với mục đích phá rối hoặc spam",
+            "punishment": "Mute 12 giờ"
+          },
+          {
+            "violation": "Spam ping Staff trong Ticket",
+            "punishment": "Mute 12 giờ"
+          },
+          {
+            "violation": "Chửi bới hoặc xúc phạm Staff trong Ticket",
+            "punishment": "Mute 1 ngày"
+          }
+        ]
+      },
+      {
+        "id": "partner",
+        "title": "🤝 RULE PARTNER",
+        "rules": [
+          {
+            "violation": "Server phải có tối thiểu 500 thành viên, không tính Bot",
+            "punishment": "Không đủ điều kiện Partner"
+          },
+          {
+            "violation": "Server có quá nhiều drama hoặc lịch sử hoạt động không tốt",
+            "punishment": "Từ chối Partner"
+          },
+          {
+            "violation": "Server bán, quảng bá hoặc cung cấp hack, cheat, tool gian lận",
+            "punishment": "Từ chối Partner"
+          },
+          {
+            "violation": "Server Minecraft không đạt trung bình 50–80 người chơi online",
+            "punishment": "Không đủ điều kiện Partner"
+          },
+          {
+            "violation": "Partner với Team khác",
+            "punishment": "Từ chối Partner"
+          }
+        ]
+      }
+    ],
+    "footer": "📌 STELA NETWORK có quyền điều chỉnh hình phạt tùy theo mức độ vi phạm, lịch sử vi phạm và mức độ ảnh hưởng đến cộng đồng."
+  }
+}
